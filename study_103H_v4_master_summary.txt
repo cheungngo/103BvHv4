@@ -1,0 +1,172 @@
+==============================================================================================================
+STUDY 103H v4: STANDARDIZED GOBP, REACTOME & KEGG EXTERNAL VALIDATION + STRATUM MECHANISTIC DISSECTION
+==============================================================================================================
+Generated (UTC) : 2026-11-28 14:37:38 UTC
+Runtime         : 182.2 s
+
+--- 1. STANDARDIZED GENE SETS (GOBP, REACTOME & KEGG) ---
+  - GOBP     | LT_Axis   | n_full= 34, n_no6g= 33 | GOBP_LEUKOTRIENE_METABOLIC_PROCESS(34,MSigDB_live)
+  - GOBP     | PDE4_Axis | n_full=  9, n_no6g=  7 | GOBP_CAMP_CATABOLIC_PROCESS(9,MSigDB_live)
+  - GOBP     | Barrier   | n_full= 42, n_no6g= 41 | GOBP_ESTABLISHMENT_OF_SKIN_BARRIER(28,MSigDB_live) + GOBP_CORNIFICATION(15,MSigDB_live)
+  - GOBP     | Type2     | n_full= 36, n_no6g= 36 | GOBP_TYPE_2_IMMUNE_RESPONSE(36,MSigDB_live)
+  - GOBP     | Th17_Th22 | n_full= 19, n_no6g= 19 | GOBP_INTERLEUKIN_17_MEDIATED_SIGNALING_PATHWAY(19,MSigDB_live)
+  - Reactome | LT_Axis   | n_full= 26, n_no6g= 25 | REACTOME_SYNTHESIS_OF_LEUKOTRIENES_LT_AND_EOXINS_EX(20,MSigDB_live) + REACTOME_ARACHIDONIC_ACID_METABOLISM(12,fallback)
+  - Reactome | PDE4_Axis | n_full=  9, n_no6g=  7 | GOBP_CAMP_CATABOLIC_PROCESS(9,MSigDB_cached)
+  - Reactome | Barrier   | n_full=129, n_no6g=127 | REACTOME_FORMATION_OF_THE_CORNIFIED_ENVELOPE(129,MSigDB_live)
+  - Reactome | Type2     | n_full=111, n_no6g=110 | REACTOME_INTERLEUKIN_4_AND_INTERLEUKIN_13_SIGNALING(111,MSigDB_live)
+  - Reactome | Th17_Th22 | n_full= 71, n_no6g= 71 | REACTOME_INTERLEUKIN_17_SIGNALING(71,MSigDB_live)
+  - KEGG     | LT_Axis   | n_full= 58, n_no6g= 57 | KEGG_ARACHIDONIC_ACID_METABOLISM(58,MSigDB_live)
+  - KEGG     | PDE4_Axis | n_full=226, n_no6g=224 | KEGG_CAMP_SIGNALING_PATHWAY(226,KEGG_REST_live)
+  - KEGG     | Barrier   | n_full=132, n_no6g=132 | KEGG_TIGHT_JUNCTION(132,MSigDB_live)
+  - KEGG     | Type2     | n_full=155, n_no6g=155 | KEGG_JAK_STAT_SIGNALING_PATHWAY(155,MSigDB_live)
+  - KEGG     | Th17_Th22 | n_full= 94, n_no6g= 94 | KEGG_IL_17_SIGNALING_PATHWAY(94,KEGG_REST_live)
+
+--- 2. RANDOM-EFFECTS META-AUC ACROSS ALL 3 BULK RNA-SEQ COHORTS (AD_LESIONAL) ---
+           track  k  meta_AUC  CI95_lo  CI95_hi  I2_pct  p_vs_0.5
+            GOBP  3    0.6897   0.6115   0.7679     0.0  0.000002
+    GOBP_No6Gene  3    0.6611   0.5173   0.8048    65.1  0.028051
+            KEGG  3    0.4664   0.3406   0.5922    47.8  0.600240
+    KEGG_No6Gene  3    0.4550   0.3061   0.6038    63.7  0.553204
+        Reactome  3    0.6587   0.3935   0.9240    93.1  0.240877
+Reactome_No6Gene  3    0.6413   0.3300   0.9526    95.6  0.373497
+
+--- 3. STRATIFIED ZERO-SHOT VALIDATION, PLATT CALIBRATION & INFILTRATE-ADJUSTED PARTIAL SPEARMAN ---
+           track    cohort           stratum  n_samples genes_found  ZeroShot_ROC_AUC       ROC_95CI  Perm_p  Brier_Raw  Brier_Platt  Cal_Slope_Raw  Cal_Slope_Platt  rho_TargetPC1  partial_rho_PC1_adjInf  rho_Barrier  partial_rho_Barrier_adjInf  rho_PDE4
+            GOBP GSE121212       AD_Lesional         27         6/6            0.7593 [0.509, 0.945] 0.02395     0.2435       0.1824          0.363            0.774         0.5531                  0.6079      -0.6996                     -0.8070    0.4212
+    GOBP_No6Gene GSE121212       AD_Lesional         27         6/6            0.5679 [0.276, 0.822] 0.28743     0.3681       0.2267          0.102            0.046         0.4744                  0.5923      -0.6996                     -0.8070    0.3242
+        Reactome GSE121212       AD_Lesional         27         6/6            0.9198 [0.784, 1.000] 0.00200     0.1384       0.1353          0.736            0.746         0.7204                  0.5930      -0.6435                     -0.6979    0.4212
+Reactome_No6Gene GSE121212       AD_Lesional         27         6/6            0.9259 [0.809, 1.000] 0.00200     0.1395       0.1689          0.831            0.498         0.7118                  0.5839      -0.6264                     -0.6865    0.3242
+            KEGG GSE121212       AD_Lesional         27         6/6            0.6605 [0.391, 0.889] 0.07784     0.2815       0.2151          0.201            0.678         0.1624                  0.0103       0.1905                      0.1244    0.0385
+    KEGG_No6Gene GSE121212       AD_Lesional         27         6/6            0.6605 [0.391, 0.889] 0.07784     0.2815       0.2151          0.201            0.678         0.1587                  0.0125       0.1905                      0.1244    0.0317
+            GOBP GSE121212    AD_NonLesional         27         6/6            0.6420 [0.414, 0.841] 0.10379     0.2793       0.2127          0.322            0.706         0.3083                  0.0917      -0.3547                     -0.4397    0.4591
+    GOBP_No6Gene GSE121212    AD_NonLesional         27         6/6            0.5988 [0.352, 0.818] 0.19960     0.2987       0.2147          0.275            0.727         0.0659                  0.0339      -0.3547                     -0.4397    0.3712
+        Reactome GSE121212    AD_NonLesional         27         6/6            0.7778 [0.561, 0.938] 0.01198     0.2124       0.1764          0.674            0.839         0.2949                  0.0319       0.1178                     -0.1176    0.4591
+Reactome_No6Gene GSE121212    AD_NonLesional         27         6/6            0.7963 [0.600, 0.945] 0.00798     0.2049       0.1810          0.745            0.752         0.2009                  0.0268       0.1178                     -0.1176    0.3712
+            KEGG GSE121212    AD_NonLesional         27         6/6            0.5309 [0.289, 0.761] 0.44711     0.3423       0.2314         -0.036           -4.190         0.0745                  0.0110       0.0079                     -0.0139    0.1447
+    KEGG_No6Gene GSE121212    AD_NonLesional         27         6/6            0.5309 [0.289, 0.761] 0.44711     0.3423       0.2314         -0.036           -4.190         0.0623                  0.0008       0.0079                     -0.0139    0.1563
+            GOBP GSE121212 Psoriasis_NegCtrl         55         6/6            0.4565 [0.300, 0.622] 0.70060     0.3483       0.2217         -0.086            0.057        -0.0078                 -0.0997      -0.2095                     -0.3510    0.0404
+    GOBP_No6Gene GSE121212 Psoriasis_NegCtrl         55         6/6            0.4565 [0.300, 0.622] 0.70060     0.3483       0.2217         -0.086            0.057        -0.0646                 -0.1714      -0.2095                     -0.3510    0.0634
+        Reactome GSE121212 Psoriasis_NegCtrl         55         6/6            0.4880 [0.330, 0.647] 0.55689     0.3372       0.2281         -0.085           -1.921        -0.0193                 -0.0989      -0.1987                     -0.2485    0.0404
+Reactome_No6Gene GSE121212 Psoriasis_NegCtrl         55         6/6            0.4940 [0.343, 0.661] 0.54491     0.3380       0.2366         -0.093           -3.083        -0.0509                 -0.1261      -0.1984                     -0.2491    0.0634
+            KEGG GSE121212 Psoriasis_NegCtrl         55         6/6            0.4745 [0.316, 0.633] 0.60479     0.3414       0.2293         -0.049           -2.455        -0.0384                 -0.1059       0.0999                      0.1704    0.0697
+    KEGG_No6Gene GSE121212 Psoriasis_NegCtrl         55         6/6            0.4745 [0.316, 0.633] 0.60479     0.3414       0.2293         -0.049           -2.455        -0.0406                 -0.1085       0.0999                      0.1704    0.0640
+            GOBP GSE157194       AD_Lesional         86         6/6            0.7181 [0.601, 0.839] 0.00798     0.2582       0.1934          0.336            0.875         0.5366                  0.6027      -0.2895                     -0.3250    0.5740
+    GOBP_No6Gene GSE157194       AD_Lesional         86         6/6            0.7707 [0.659, 0.874] 0.00200     0.2319       0.1802          0.425            0.913         0.5325                  0.6119      -0.2873                     -0.3229    0.6023
+        Reactome GSE157194       AD_Lesional         86         6/6            0.5723 [0.446, 0.701] 0.14770     0.3414       0.2203          0.108            0.831         0.1572                  0.2244      -0.2104                     -0.2150    0.5740
+Reactome_No6Gene GSE157194       AD_Lesional         86         6/6            0.5711 [0.451, 0.698] 0.15369     0.3418       0.2242          0.108            0.451         0.2124                  0.2789      -0.2073                     -0.2128    0.6023
+            KEGG GSE157194       AD_Lesional         86         6/6            0.3835 [0.247, 0.519] 0.97206     0.4389       0.2180         -0.138            0.717        -0.2481                 -0.3846       0.1900                      0.2936    0.2378
+    KEGG_No6Gene GSE157194       AD_Lesional         86         6/6            0.3388 [0.214, 0.469] 0.99800     0.4612       0.2083         -0.210            0.839        -0.2518                 -0.3856       0.1900                      0.2936    0.2289
+            GOBP GSE157194    AD_NonLesional         80         6/6            0.6890 [0.560, 0.807] 0.00798     0.2651       0.2102          0.264            0.795         0.4781                  0.6140      -0.2135                     -0.3642    0.5481
+    GOBP_No6Gene GSE157194    AD_NonLesional         80         6/6            0.7470 [0.628, 0.857] 0.00200     0.2332       0.1959          0.363            0.886         0.4925                  0.5982      -0.2135                     -0.3642    0.5680
+        Reactome GSE157194    AD_NonLesional         80         6/6            0.4472 [0.313, 0.577] 0.74651     0.3914       0.2244         -0.033           -0.265         0.0179                  0.0541      -0.0128                      0.0195    0.5481
+Reactome_No6Gene GSE157194    AD_NonLesional         80         6/6            0.4528 [0.319, 0.585] 0.72056     0.3893       0.2275         -0.024           -2.305         0.0306                  0.0519      -0.0138                      0.0185    0.5680
+            KEGG GSE157194    AD_NonLesional         80         6/6            0.7086 [0.593, 0.822] 0.00399     0.2510       0.2043          0.301            0.837         0.4217                  0.4632       0.2861                      0.3343    0.4276
+    KEGG_No6Gene GSE157194    AD_NonLesional         80         6/6            0.7086 [0.593, 0.822] 0.00399     0.2510       0.2043          0.301            0.837         0.4181                  0.4607       0.2861                      0.3343    0.4266
+            GOBP GSE193309       AD_Lesional        111         5/6            0.6428 [0.525, 0.754] 0.01597     0.2838       0.2166          0.156            0.560         0.2858                  0.2913      -0.4393                     -0.4237    0.3097
+    GOBP_No6Gene GSE193309       AD_Lesional        111         5/6            0.5888 [0.467, 0.706] 0.07585     0.3138       0.2207          0.120            0.343         0.1627                  0.2103      -0.4376                     -0.4223    0.1233
+        Reactome GSE193309       AD_Lesional        111         5/6            0.4832 [0.365, 0.592] 0.63074     0.3679       0.2275         -0.024           -1.547        -0.1267                  0.1347      -0.2204                     -0.3374    0.3097
+Reactome_No6Gene GSE193309       AD_Lesional        111         5/6            0.4222 [0.303, 0.540] 0.90619     0.3985       0.2226         -0.098            0.041        -0.1626                  0.0894      -0.1985                     -0.3233    0.1233
+            KEGG GSE193309       AD_Lesional        111         5/6            0.4503 [0.324, 0.562] 0.80639     0.3881       0.2206         -0.074            0.899        -0.0836                 -0.2785      -0.0292                      0.1337    0.2242
+    KEGG_No6Gene GSE193309       AD_Lesional        111         5/6            0.4503 [0.324, 0.562] 0.80639     0.3881       0.2206         -0.074            0.899        -0.0833                 -0.2786      -0.0292                      0.1337    0.2003
+            GOBP GSE193309    AD_NonLesional        116         5/6            0.5188 [0.400, 0.642] 0.37725     0.3329       0.2309         -0.014           -4.120        -0.0303                  0.0572      -0.1237                     -0.1881    0.0797
+    GOBP_No6Gene GSE193309    AD_NonLesional        116         5/6            0.4782 [0.361, 0.600] 0.62475     0.3528       0.2257         -0.066           -0.561        -0.0637                 -0.0308      -0.1241                     -0.1877   -0.0460
+        Reactome GSE193309    AD_NonLesional        116         5/6            0.4266 [0.309, 0.544] 0.91218     0.3718       0.2236         -0.071            0.063        -0.1229                 -0.0474      -0.0846                     -0.0261    0.0797
+Reactome_No6Gene GSE193309    AD_NonLesional        116         5/6            0.4312 [0.322, 0.553] 0.88822     0.3672       0.2252         -0.016           -3.018        -0.0953                 -0.0739      -0.0846                     -0.0258   -0.0460
+            KEGG GSE193309    AD_NonLesional        116         5/6            0.5135 [0.407, 0.619] 0.41916     0.3248       0.2248         -0.007           -2.539        -0.0615                 -0.0443      -0.0613                     -0.1109    0.2206
+    KEGG_No6Gene GSE193309    AD_NonLesional        116         5/6            0.5248 [0.417, 0.631] 0.34930     0.3176       0.2258          0.011           -2.476        -0.0784                 -0.0523      -0.0613                     -0.1109    0.2188
+
+--- 4. PAIRED WITHIN-PATIENT AD_LS vs AD_NL & DISEASE SPECIFICITY (vs HEALTHY / PSORIASIS) ---
+   cohort              contrast  n_A  n_B  median_A  median_B  cliffs_delta     pval            test
+GSE121212    Paired_AD_LS_vs_NL   27   27    0.6487    0.6633        0.1276 0.731718 Paired_Wilcoxon
+GSE121212      AD_LS_vs_Healthy   27   38    0.6487    0.4802        0.2865 0.051150             MWU
+GSE121212 AD_LS_vs_Psoriasis_LS   27   28    0.6487    0.2783        0.5132 0.001123             MWU
+GSE157194    Paired_AD_LS_vs_NL   56   56    0.8043    0.2540        0.3686 0.000039 Paired_Wilcoxon
+GSE193309    Paired_AD_LS_vs_NL   28   28    0.8280    0.5414        0.4082 0.017887 Paired_Wilcoxon
+GSE193309      AD_LS_vs_Healthy  111  112    0.7103    0.4482        0.4080 0.000000             MWU
+
+--- 5. PANEL PRUNING BENCHMARK (6-GENE vs 5-GENE NO-FLG vs 4-GENE CORE) ---
+   cohort              panel genes_used  GOBP_Lesional_AUC
+GSE121212      Stratum_6Gene        6/6             0.7593
+GSE121212 Pruned_5Gene_NoFLG        5/5             0.7778
+GSE121212         Core_4Gene        4/4             0.7716
+GSE157194      Stratum_6Gene        6/6             0.7181
+GSE157194 Pruned_5Gene_NoFLG        5/5             0.7387
+GSE157194         Core_4Gene        4/4             0.7368
+GSE193309      Stratum_6Gene        5/6             0.6428
+GSE193309 Pruned_5Gene_NoFLG        4/5             0.6344
+GSE193309         Core_4Gene        3/4             0.6570
+
+--- 6. PDE4C (KERATINOCYTE) vs PDE4B (MYELOID) & AMP_DEFENSE DISSECTION ---
+   cohort    gene                   module   n  spearman_rho    pval
+GSE121212   PDE4C Keratinocyte_Hyperprolif  27       -0.2014 0.31386
+GSE121212   PDE4C        Keratinocyte_Diff  27       -0.3116 0.11362
+GSE121212   PDE4C               Myeloid_DC  27        0.1342 0.50441
+GSE121212   PDE4C        T_Cell_Infiltrate  27        0.1324 0.51035
+GSE121212   PDE4C              AMP_Defense  27       -0.2278 0.25304
+GSE121212   PDE4C           Alarmin_Bypass  27       -0.1386 0.49069
+GSE121212   PDE4B Keratinocyte_Hyperprolif  27       -0.4243 0.02740
+GSE121212   PDE4B        Keratinocyte_Diff  27       -0.0995 0.62142
+GSE121212   PDE4B               Myeloid_DC  27        0.1587 0.42907
+GSE121212   PDE4B        T_Cell_Infiltrate  27        0.1825 0.36213
+GSE121212   PDE4B              AMP_Defense  27       -0.3065 0.11999
+GSE121212   PDE4B           Alarmin_Bypass  27        0.0617 0.75996
+GSE121212   ALOX5 Keratinocyte_Hyperprolif  27       -0.2338 0.24046
+GSE121212   ALOX5        Keratinocyte_Diff  27       -0.6716 0.00013
+GSE121212   ALOX5               Myeloid_DC  27        0.5885 0.00124
+GSE121212   ALOX5        T_Cell_Infiltrate  27        0.6160 0.00062
+GSE121212   ALOX5              AMP_Defense  27       -0.1404 0.48482
+GSE121212   ALOX5           Alarmin_Bypass  27        0.1306 0.51599
+GSE121212 CYSLTR1 Keratinocyte_Hyperprolif  27       -0.3059 0.12077
+GSE121212 CYSLTR1        Keratinocyte_Diff  27       -0.5775 0.00161
+GSE121212 CYSLTR1               Myeloid_DC  27        0.2387 0.23049
+GSE121212 CYSLTR1        T_Cell_Infiltrate  27        0.0824 0.68277
+GSE121212 CYSLTR1              AMP_Defense  27       -0.3541 0.06998
+GSE121212 CYSLTR1           Alarmin_Bypass  27       -0.0916 0.64963
+GSE157194   PDE4C Keratinocyte_Hyperprolif  86       -0.2058 0.05731
+GSE157194   PDE4C        Keratinocyte_Diff  86        0.1028 0.34604
+GSE157194   PDE4C               Myeloid_DC  86        0.1489 0.17115
+GSE157194   PDE4C        T_Cell_Infiltrate  86        0.1492 0.17028
+GSE157194   PDE4C              AMP_Defense  86       -0.1830 0.09166
+GSE157194   PDE4C           Alarmin_Bypass  86        0.2557 0.01751
+GSE157194   PDE4B Keratinocyte_Hyperprolif  86        0.2837 0.00813
+GSE157194   PDE4B        Keratinocyte_Diff  86       -0.0779 0.47589
+GSE157194   PDE4B               Myeloid_DC  86        0.1358 0.21260
+GSE157194   PDE4B        T_Cell_Infiltrate  86        0.2102 0.05206
+GSE157194   PDE4B              AMP_Defense  86        0.0757 0.48841
+GSE157194   PDE4B           Alarmin_Bypass  86        0.2154 0.04642
+GSE157194   ALOX5 Keratinocyte_Hyperprolif  86        0.1945 0.07278
+GSE157194   ALOX5        Keratinocyte_Diff  86       -0.2058 0.05727
+GSE157194   ALOX5               Myeloid_DC  86        0.7304 0.00000
+GSE157194   ALOX5        T_Cell_Infiltrate  86        0.7206 0.00000
+GSE157194   ALOX5              AMP_Defense  86        0.2638 0.01411
+GSE157194   ALOX5           Alarmin_Bypass  86        0.3370 0.00151
+GSE157194 CYSLTR1 Keratinocyte_Hyperprolif  86        0.2903 0.00670
+GSE157194 CYSLTR1        Keratinocyte_Diff  86       -0.1328 0.22298
+GSE157194 CYSLTR1               Myeloid_DC  86        0.3504 0.00094
+GSE157194 CYSLTR1        T_Cell_Infiltrate  86        0.5413 0.00000
+GSE157194 CYSLTR1              AMP_Defense  86        0.0986 0.36652
+GSE157194 CYSLTR1           Alarmin_Bypass  86        0.5081 0.00000
+GSE193309   PDE4B Keratinocyte_Hyperprolif 111        0.0896 0.34973
+GSE193309   PDE4B        Keratinocyte_Diff 111       -0.3314 0.00038
+GSE193309   PDE4B               Myeloid_DC 111        0.2162 0.02268
+GSE193309   PDE4B        T_Cell_Infiltrate 111        0.2113 0.02598
+GSE193309   PDE4B              AMP_Defense 111        0.0360 0.70768
+GSE193309   PDE4B           Alarmin_Bypass 111        0.1870 0.04935
+GSE193309   ALOX5 Keratinocyte_Hyperprolif 111       -0.1170 0.22125
+GSE193309   ALOX5        Keratinocyte_Diff 111       -0.3838 0.00003
+GSE193309   ALOX5               Myeloid_DC 111        0.4390 0.00000
+GSE193309   ALOX5        T_Cell_Infiltrate 111        0.4137 0.00001
+GSE193309   ALOX5              AMP_Defense 111        0.0751 0.43351
+GSE193309   ALOX5           Alarmin_Bypass 111        0.2520 0.00763
+GSE193309 CYSLTR1 Keratinocyte_Hyperprolif 111       -0.0732 0.44529
+GSE193309 CYSLTR1        Keratinocyte_Diff 111       -0.3811 0.00004
+GSE193309 CYSLTR1               Myeloid_DC 111        0.3638 0.00009
+GSE193309 CYSLTR1        T_Cell_Infiltrate 111        0.4033 0.00001
+GSE193309 CYSLTR1              AMP_Defense 111       -0.0885 0.35580
+GSE193309 CYSLTR1           Alarmin_Bypass 111        0.1691 0.07603
+
+--- 7. AUDIT & METADATA NOTES ---
+  - GSE121212: n=147, breakdown={('AD', 'Lesional'): 27, ('AD', 'Non-lesional'): 27, ('Healthy', 'Healthy'): 38, ('Psoriasis', 'Lesional'): 28, ('Psoriasis', 'Non-lesional'): 27}
+  - GSE157194: n=166, breakdown={('AD', 'Lesional'): 86, ('AD', 'Non-lesional'): 80}
+  - GSE193309: n=339, breakdown={('AD', 'Lesional'): 111, ('AD', 'Non-lesional'): 116, ('Healthy', 'Healthy'): 112}
+  - GSE193309: missing classifier gene(s) in published matrix: ['PDE4C']

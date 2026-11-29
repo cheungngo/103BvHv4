@@ -1,0 +1,7 @@
+cohort,contrast,n_A,n_B,median_A,median_B,cliffs_delta,pval,test
+GSE121212,Paired_AD_LS_vs_NL,27,27,0.6487,0.6633,0.1276,0.731718,Paired_Wilcoxon
+GSE121212,AD_LS_vs_Healthy,27,38,0.6487,0.4802,0.2865,0.05115,MWU
+GSE121212,AD_LS_vs_Psoriasis_LS,27,28,0.6487,0.2783,0.5132,0.001123,MWU
+GSE157194,Paired_AD_LS_vs_NL,56,56,0.8043,0.254,0.3686,3.9e-05,Paired_Wilcoxon
+GSE193309,Paired_AD_LS_vs_NL,28,28,0.828,0.5414,0.4082,0.017887,Paired_Wilcoxon
+GSE193309,AD_LS_vs_Healthy,111,112,0.7103,0.4482,0.408,0.0,MWU
